@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>marie — מעבדת כימיה אינטראקטיבית</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <span class="brand-name">marie</span>
+      <span class="brand-badge" data-i18n="subtitle">מעבדת כימיה</span>
+    </div>
+
+    <div class="top-actions">
+      <button id="btn-sound" class="icon-btn" title="Sound" aria-label="Toggle Sound">🔊</button>
+      <button id="btn-lang" class="pill-btn">English</button>
+      <button id="btn-share" class="primary-btn">
+        <span data-i18n="shareBtn">שלח לחבר</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" id="sim-tabs">
+      <button class="tab active" data-sim="gas" data-color="blue">
+        <span class="tab-dot blue"></span>
+        <span data-i18n="tabGas">חוקי הגזים</span>
+      </button>
+      <button class="tab" data-sim="titration" data-color="pink">
+        <span class="tab-dot pink"></span>
+        <span data-i18n="tabTitration">טיטרציה ו-pH</span>
+      </button>
+      <button class="tab" data-sim="balance" data-color="green">
+        <span class="tab-dot green"></span>
+        <span data-i18n="tabBalance">איזון משוואות</span>
+      </button>
+      <button class="tab" data-sim="atom" data-color="purple">
+        <span class="tab-dot purple"></span>
+        <span data-i18n="tabAtom">בניית אטום</span>
+      </button>
+      <button class="tab" data-sim="kinetics" data-color="orange">
+        <span class="tab-dot orange"></span>
+        <span data-i18n="tabKinetics">קצב תגובה וזרזים</span>
+      </button>
+      <button class="tab" data-sim="molarity" data-color="cyan">
+        <span class="tab-dot cyan"></span>
+        <span data-i18n="tabMolarity">תמיסות ומולריות</span>
+      </button>
+      <button class="tab" data-sim="vsepr" data-color="indigo">
+        <span class="tab-dot indigo"></span>
+        <span data-i18n="tabVsepr">גיאומטריה (VSEPR)</span>
+      </button>
+      <button class="tab" data-sim="equilibrium" data-color="teal">
+        <span class="tab-dot teal"></span>
+        <span data-i18n="tabEquilibrium">שיווי משקל</span>
+      </button>
+      <button class="tab" data-sim="electrochem" data-color="gold">
+        <span class="tab-dot gold"></span>
+        <span data-i18n="tabElectrochem">תא גלווני</span>
+      </button>
+      <button class="tab" data-sim="radioactive" data-color="red">
+        <span class="tab-dot red"></span>
+        <span data-i18n="tabRadioactive">דעיכה רדיואקטיבית</span>
+      </button>
+    </nav>
+
+    <section class="workspace">
+      <div class="card canvas-card">
+        <div class="card-header">
+          <h2 id="sim-title" data-i18n="tabGas">חוקי הגזים</h2>
+          <div class="sim-controls-top">
+            <button id="btn-play" class="action-btn play" data-i18n="btnPlay">▶ הפעל</button>
+            <button id="btn-reset" class="action-btn reset" data-i18n="btnReset">↺ איפוס</button>
+          </div>
+        </div>
+        <div class="canvas-wrapper">
+          <canvas id="sim-canvas" width="800" height="440"></canvas>
+        </div>
+        <div class="metrics-bar" id="metrics-bar"></div>
+      </div>
+
+      <aside class="card controls-card">
+        <div class="card-header">
+          <h3 data-i18n="paramsTitle">פרמטרים לניסוי</h3>
+        </div>
+        <div id="presets-bar" class="presets-bar"></div>
+        <div id="controls-panel" class="controls-list"></div>
+        <div class="formula-box" id="formula-box"></div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <footer class="footer">
+    <span><strong>tgsofts</strong></span>
+    <span class="sep">•</span>
+    <a href="tel:0525914007">0525914007</a>
+    <span class="sep">•</span>
+    <a href="mailto:tziongvili@gmail.com">tziongvili@gmail.com</a>
+    <span class="sep">•</span>
+    <a href="https://tgsofts.github.io/albert/" target="_blank" rel="noopener" class="sister-link" data-i18n="albertLink">מעבדת הפיזיקה albert ↗</a>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="sound.js"></script>
+  <script src="sim-gas.js"></script>
+  <script src="sim-titration.js"></script>
+  <script src="sim-balance.js"></script>
+  <script src="sim-atom.js"></script>
+  <script src="sim-kinetics.js"></script>
+  <script src="sim-molarity.js"></script>
+  <script src="sim-vsepr.js"></script>
+  <script src="sim-equilibrium.js"></script>
+  <script src="sim-electrochem.js"></script>
+  <script src="sim-radioactive.js"></script>
+  <script src="presets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
