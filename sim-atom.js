@@ -1,19 +1,19 @@
 const SimAtom = (() => {
   const state = { p: 6, n: 6, e: 6, angle: 0, running: true };
 
-  const ELEMENTS = [
+  const ELEMENTS = new Array(
     "", "H (מימן)", "He (הליום)", "Li (ליתיום)", "Be (בריליום)", "B (בור)",
     "C (פחמן)", "N (חנקן)", "O (חמצן)", "F (פלואור)", "Ne (ניאון)",
     "Na (נתרן)", "Mg (מגנזיום)", "Al (אלומיניום)", "Si (צורן)", "P (זרחן)",
     "S (גופרית)", "Cl (כלור)", "Ar (ארגון)"
-  ];
+  );
 
   function getControls(t) {
-    return [
+    return new Array(
       { key: "p", label: t.protons, min: 1, max: 18, step: 1, unit: "", val: state.p },
       { key: "n", label: t.neutrons, min: 0, max: 22, step: 1, unit: "", val: state.n },
       { key: "e", label: t.electrons, min: 0, max: 18, step: 1, unit: "", val: state.e }
-    ];
+    );
   }
 
   function setParam(key, val) { state[key] = parseInt(val, 10); }
@@ -32,11 +32,11 @@ const SimAtom = (() => {
   function getMetrics(t) {
     const charge = state.p - state.e;
     const chargeStr = charge === 0 ? "0" : (charge > 0 ? `+${charge}` : `${charge}`);
-    return [
+    return new Array(
       { label: t.elementName, value: ELEMENTS[state.p] || `Z=${state.p}` },
       { label: t.massNumber, value: `${state.p + state.n}` },
       { label: t.netCharge, value: chargeStr }
-    ];
+    );
   }
 
   function update(dt) {
@@ -48,14 +48,14 @@ const SimAtom = (() => {
   function draw(ctx, w, h) {
     ctx.clearRect(0, 0, w, h);
     const cx = w * 0.42, cy = h * 0.5;
-    const shells =;
-    const caps =;
+    const shells = new Array(65, 115, 165);
+    const caps = new Array(2, 8, 8);
 
     shells.forEach((r) => {
-      ctx.strokeStyle = "#cfd4e2"; ctx.setLineDash([4, 4]); ctx.lineWidth = 2;
+      ctx.strokeStyle = "#cfd4e2"; ctx.setLineDash(new Array(4, 4)); ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
     });
-    ctx.setLineDash([]);
+    ctx.setLineDash(new Array());
 
     for (let i = 0; i < state.p + state.n; i++) {
       const r = i === 0 ? 0 : 7 + (i % 4) * 5.5;
